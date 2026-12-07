@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Coffee Cafe | Premium Hangout</title>
+    <style>
+        
+        :root {
+            --primary-brown: #5c3a21;
+            --light-brown: #8b5a2b;
+            --bg-cream: #fdfbf7;
+            --text-dark: #333;
+            --accent-blue: #1d5d7a; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+
+        nav {
+            background-color: var(--primary-brown);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: #d4a373; 
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #d4a373;
+        }
+
+        
+        .hero {
+            
+            background: linear-gradient(rgba(92, 58, 33, 0.8), rgba(92, 58, 33, 0.8)), url('pic1.jpg') center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            background-color: #d4a373;
+            color: var(--primary-brown);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: white;
+        }
+
+
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #d4a373;
+            margin: 10px auto 0;
+        }
+
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-brown);
+            text-align: center;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-brown);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--light-brown);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .pricing-card ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.05);
+        }
+
+
+        .about {
+            background-color: var(--primary-brown);
+            color: white;
+            text-align: center;
+        }
+        
+        .about .section-title {
+            color: white;
+        }
+
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--primary-brown);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+
+        footer {
+            background-color: #2a1a0f;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <nav>
+        <div class="logo">Cold <span>Coffee</span> Cafe</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Book a Table</a></li>
+        </ul>
+    </nav>
+
+
+    <header id="home" class="hero">
+        <h1>Your Premium Hangout Spot</h1>
+        <p>Good vibes are free, but you have to pay for the coffee. Experience the best coffee in an aesthetic setting.</p>
+        <a href="#contact" class="btn">Reserve Your Table</a>
+    </header>
+
+    
+    <section id="menu">
+        <h2 class="section-title">Our Menu</h2>
+        
+        <div class="menu-grid">
+           
+            <div class="pricing-card">
+                <h3>Cold Coffee & Drinks</h3>
+                <div class="price">Starting at ₹150</div>
+                <ul>
+                    <li>Classic Cold Coffee</li>
+                    <li>Premium Cold Coffee</li>
+                    <li>Diet Coke</li>
+                    <li>Red Bull</li>
+                    <li>Monster Energy</li>
+                </ul>
+            </div>
+
+            
+            <div class="pricing-card">
+                <h3>Veg Pizzas</h3>
+                <div class="price">S / M / L</div>
+                <ul>
+                    <li>Cheese Pizza</li>
+                    <li>Veggie Pizza</li>
+                    <li>Fully Loaded Pizza</li>
+                </ul>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">*Prices vary by size</p>
+            </div>
+
+            
+            <div class="pricing-card">
+                <h3>Burgers</h3>
+                <div class="price">S / M / L</div>
+                <ul>
+                    <li>Classic Cheeseburger</li>
+                    <li>Veggie Burger</li>
+                    <li>Fully Loaded Burger</li>
+                </ul>
+                 <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">*Prices vary by size</p>
+            </div>
+        </div>
+    </section>
+
+   <section id="gallery" style="background-color: #fff;">
+        <h2 class="section-title">Our Aesthetic Space</h2>
+        <div class="gallery-grid">
+            <img src="pic1.jpg.jpeg" alt="Cafe Interior Seating">
+            <img src="pic2.jpg.jpeg" alt="Cafe Art Wall">
+            <img src="pic3.jpg.jpeg" alt="11:11 Wall and Chairs">
+            <img src="pic4.jpg.jpeg" alt="11:11 Wall Art and Lighting">
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">The 11:11 Vibe</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+            "You will always be my 11:11." We believe in creating moments that feel like memorable.
+            From our warm, bamboo-lit interiors to our velvet seating, Cold Coffee Cafe is designed for everyone who appreciates good coffee, good company, and good vibes. Whether you're here for a casual catch-up, a study session, or just to soak in the ambiance, we promise an experience that lingers long after your cup is empty. Perfect for couples,
+            friends, and anyone looking to escape the ordinary. Come for the premium coffee, stay for the aesthetic.
+        </p>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Book a Table</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3 style="color: var(--primary-brown); margin-bottom: 1rem;">Contact Us</h3>
+                <p><strong>Email:</strong> coldcafe.raghv@gmail.com</p>
+                <p><strong>Address:</strong> SAHARANPUR, Near Gantha ghar</i></p>
+                <p><strong>Hours:</strong> 10:00 AM - 11:00 PM</p>
+                <br>
+                <p style="font-style: italic; color: #666;">"Good vibes are free, but the art's for sale!"</p>
+            </div>
+            
+            <div class="booking-form">
+                <form action="mailto:coldcafe.raghv@gmail.com" method="post" enctype="text/plain">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="Name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" name="Email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Date & Time:</label>
+                        <input type="datetime-local" id="date" name="Date_and_Time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Number of Guests:</label>
+                        <select id="guests" name="Guests">
+                            <option value="2">2 People (Couple)</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5+">5+ People</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Booking Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Cold Coffee Cafe. All Rights Reserved.</p>
+        <p>Designed with ❤️ for good vibes.</p>
+    </footer>
+
+   
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
